@@ -1,0 +1,97 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Tiba's Music Hub";
+}
+
+<style>
+    /* CSS Customization */
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #fff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .container-custom {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 30px;
+        display: inline-block;
+        color: #00d2ff;
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+    }
+
+    .video-container {
+        border: 5px solid #0f3460;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+    }
+
+    .video-container:hover {
+        transform: scale(1.02);
+    }
+
+    .footer-text {
+        margin-top: 40px;
+        font-style: italic;
+        color: #95a5a6;
+    }
+</style>
+
+<div class="container-custom">
+    <h1 id="animated-title">Welcome, Tiba AlDawoodi</h1>
+
+    <div class="video-container">
+        <iframe width="800" height="450" 
+                src="https://www.youtube.com/embed/jfKfPfyJRdk" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+        </iframe>
+    </div>
+
+    <p class="footer-text">Curated specifically for Tiba's Portfolio</p>
+</div>
+
+<script>
+    // JavaScript Looped Animation for the h1
+    const title = document.getElementById('animated-title');
+    let hue = 0;
+    let scale = 1;
+    let growing = true;
+
+    function animate() {
+        // Change color hue
+        hue = (hue + 1) % 360;
+        
+        // Pulse effect logic
+        if (growing) {
+            scale += 0.002;
+            if (scale >= 1.1) growing = false;
+        } else {
+            scale -= 0.002;
+            if (scale <= 0.95) growing = true;
+        }
+
+        // Apply styles
+        title.style.color = `hsl(${hue}, 80%, 60%)`;
+        title.style.transform = `scale(${scale})`;
+
+        requestAnimationFrame(animate);
+    }
+
+    // Start the loop
+    animate();
+</script>
